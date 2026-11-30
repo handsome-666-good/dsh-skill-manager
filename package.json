@@ -1,0 +1,24 @@
+{
+  "name": "dsh-skill-manager",
+  "version": "2.0.0",
+  "description": "DSH workbench plugin: scan, categorize, and manage all agent skills (folders, delete/restore) and assign skills to workspace files per conversation (sidebar panel, composer dock, slash menu).",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "dsh-desktop-workbenches"
+      ],
+      "immediately": true
+    }
+  }
+}

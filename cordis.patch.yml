@@ -1,0 +1,4 @@
+# dsh-skill-manager bundle patch: mounts the Host half.
+- insert:
+    - id: skill-manager
+      name: 'dsh-skill-manager'
