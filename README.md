@@ -25,25 +25,54 @@
 
 ## 安装
 
-### 方式 A：安装发布包（推荐）
+### 方式 A：一行命令安装（推荐，已实测）
+
+前提：已安装并至少打开过一次 DSH Desktop（它会自动把 `pnpm`/`node` 加进 PATH），另外需要 `dsh` CLI。
+
+```powershell
+# 一次性：安装 dsh CLI（npm 上与 DSH Desktop 同版本）
+npm install -g @deepseek-ai/dsh
+
+# ① 完全退出 DSH Desktop（托盘也退出）
+# ② PowerShell 执行（DSH_HOME 指向桌面版的 harness 目录）：
+$env:DSH_HOME = "$env:APPDATA\dsh-desktop\harness"
+dsh plugin --profile desktop add https://github.com/handsome-666-good/dsh-skill-manager/releases/download/v2.0.0/dsh-skill-manager-2.0.0.tgz
+
+# ③ 重新打开 DSH Desktop，左侧边栏出现 🧪 技能库
+```
+
+说明：
+
+- 直链可换成 Releases 页最新版本的 tgz 地址（在该资产上右键 → 复制链接）
+- 安装命令会自动完成：下载 tgz → engines.dsh 兼容检查 → 安装 → 把插件登记进 profile 的 bundle 栈
+- 为什么必须先退出 DSH Desktop：profile 的改动只在应用启动时生效，且 CLI 对 profile 文件加了锁
+- CMD 环境用：`set DSH_HOME=%APPDATA%\dsh-desktop\harness`（其余相同）
+
+### 方式 B：安装发布包（GUI）
 
 1. 下载 release 中的 `dsh-skill-manager-<版本>.tgz`
 2. 打开 DSH Desktop → 插件管理器 → 安装本地包（install-local），选择该 tgz
 3. 点击顶部横幅的「重启 Harness」（会保留当前会话；宿主半区改动只在启动时应用）
 
-### 方式 B：从源码构建
+### 方式 C：从源码构建
 
 ```bash
-git clone https://github.com/<你的用户名>/dsh-skill-manager.git
+git clone https://github.com/handsome-666-good/dsh-skill-manager.git
 cd dsh-skill-manager
 npm pack   # 产出 dsh-skill-manager-<版本>.tgz
 ```
 
-然后按方式 A 的第 2-3 步安装。
+然后按方式 A/B 安装。
 
 ## 卸载
 
-插件管理器 → 卸载 `dsh-skill-manager`。
+- GUI：插件管理器 → 卸载 `dsh-skill-manager`
+- 命令行（同样需先完全退出 DSH Desktop）：
+
+```powershell
+$env:DSH_HOME = "$env:APPDATA\dsh-desktop\harness"
+dsh plugin --profile desktop remove dsh-skill-manager
+```
 
 ## 数据与隐私
 
